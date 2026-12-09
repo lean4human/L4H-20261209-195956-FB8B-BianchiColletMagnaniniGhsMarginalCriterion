@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-195956-FB8B-BianchiColletMagnaniniGhsMarginalCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal E_n$ be the set of unordered edges of the complete graph on $\\mathrm{Fin}(n)$, and let $X_e(G)=\\mathbf 1_{e\\in E(G)}$. The third Ursell function is\n\n$$\n\\begin{aligned}\nu_3(e,f,g)={}&\\mathbb E(X_eX_fX_g)-\\mathbb E(X_e)\\mathbb E(X_fX_g)\\\\\n&-\\mathbb E(X_f)\\mathbb E(X_eX_g)-\\mathbb E(X_g)\\mathbb E(X_eX_f)\\\\\n&+2\\mathbb E(X_e)\\mathbb E(X_f)\\mathbb E(X_g).\n\\end{aligned}\n$$\n\nFor every choice of graph size, motifs and coefficients satisfying the assumptions, is having all edge marginals at least one half equivalent to the Griffiths–Hurst–Sherman inequality for all edge triples?\n\n$$\n\\bigl(\\forall e\\in\\mathcal E_n,\\ \\mathbb E(X_e)\\ge \\tfrac12\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall e,f,g\\in\\mathcal E_n,\\ u_3(e,f,g)\\le 0\\bigr).\n$$\n\nThe triple quantifier includes repeated edges.",
+          "title": "Griffiths–Hurst–Sherman marginal criterion conjecture for exponential random graphs",
+          "value": "The proposed criterion would decide whether all third joint cumulants of the edge indicators are nonpositive using only the one-edge marginals."
+        },
+        "zh": {
+          "statement": "记 $\\mathcal E_n$ 为 $\\mathrm{Fin}(n)$ 上完全图的无序边集，令 $X_e(G)=\\mathbf 1_{e\\in E(G)}$。三阶 Ursell 函数定义为\n\n$$\n\\begin{aligned}\nu_3(e,f,g)={}&\\mathbb E(X_eX_fX_g)-\\mathbb E(X_e)\\mathbb E(X_fX_g)\\\\\n&-\\mathbb E(X_f)\\mathbb E(X_eX_g)-\\mathbb E(X_g)\\mathbb E(X_eX_f)\\\\\n&+2\\mathbb E(X_e)\\mathbb E(X_f)\\mathbb E(X_g).\n\\end{aligned}\n$$\n\n对每组满足假设的图大小、图样和系数，所有边的边缘概率均至少为二分之一，是否等价于所有边三元组均满足 Griffiths–Hurst–Sherman 不等式？\n\n$$\n\\bigl(\\forall e\\in\\mathcal E_n,\\ \\mathbb E(X_e)\\ge \\tfrac12\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall e,f,g\\in\\mathcal E_n,\\ u_3(e,f,g)\\le 0\\bigr).\n$$\n\n边三元组允许重复边。",
+          "title": "指数随机图的 Griffiths–Hurst–Sherman 不等式边缘概率判据猜想",
+          "value": "这一猜想试图仅由各边的边缘概率，判定边指示变量的三阶联合累积量是否全都非正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alessandra Bianchi",
+          "Francesca Collet",
+          "Elena Magnanini"
+        ],
+        "locator": "Section 4, p. 16, final paragraph before References, containing “we can conjecture that the necessary and sufficient condition”.",
+        "path": "README.md",
+        "prior_credit": "Bianchi, Collet and Magnanini derived the formulas for repeated-edge cumulants in Section 4 and proposed the equivalence. TrureTuring’s cited Lean theorem refutes the sufficiency direction. Its three-vertex edge–triangle example has all marginals $5/9$ and a distinct-edge cumulant $7/729$.",
+        "revision": "1c77092ff03b05968cf187f7037048547b54dc7e",
+        "sha256": "d8ef518d4c634d5958b71777e61f7a9c0ea42dba43744721c7228e6b73fbbcad"
+      },
+      "state": "preparing",
+      "target_digest": "4ef01d289f00f3c04836c755df8959c612af1f198a4374bc3ae96e6b73aa71db"
+    }
+  }
 }
