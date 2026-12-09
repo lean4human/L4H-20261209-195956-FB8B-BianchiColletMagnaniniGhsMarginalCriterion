@@ -24,6 +24,30 @@
           "value": "这一猜想试图仅由各边的边缘概率，判定边指示变量的三阶联合累积量是否全都非正。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite motif family may contain only the distinguished edge motif. Edge quantifiers are vacuous at host sizes zero and one. At larger sizes each triple may repeat edges.",
+        "correspondence": {
+          "conclusion": "For each admissible instance, all edge expectations at least one half are equivalent to nonpositive third Ursell values for all ordered triples of ambient edges.",
+          "correspondence": "The frozen README and Target use Fin n and Fin (k + 1) to relabel the host vertices and indices. Their assumptions, expectation and both sides of the equivalence match the source setting.",
+          "definitions": "Eqs. (2.1)–(2.4) provide homomorphism densities, the Hamiltonian and the normalized Gibbs law. Eqs. (3.6) and (3.8) specify the third Ursell formula and the GHS sign.",
+          "hypotheses": "Section 4 fixes the first motif to a single edge and works with unrestricted edge coefficient and nonnegative remaining coefficients, as stated in Lemma 4.1.",
+          "reviewer": "site-review-HVtuhAV-d9C9sX0fcBD2v_CeOVYTHo_E_oDpS9HowBU",
+          "scope": "The target concerns the general finite graph model in Section 4. Remark 3.11 concerns parameter conditions for the generalized two-star model in Eq. (3.1) and is a distinct question.",
+          "source_statement": "The final paragraph of Section 4 on arXiv v2 page 16 conjectures that the half-marginal threshold is necessary and sufficient for GHS in the general setting."
+        },
+        "dependencies": "The target definitions use Mathlib finite simple graphs, natural cardinality, the real exponential and finite sums. The source locators are Eqs. (2.1)–(2.4), (3.6), (3.8) and Section 4.",
+        "domains": "Host vertices and each motif vertex set are labeled finite sets. Host and motif graphs are simple, the motif family is nonempty and indexed, and all coefficients are real.",
+        "evidence": {
+          "audit_sha256": "8822bd247e7d7236787db371a7a260bbfcf908ca43a7845eaa2c3fd98a9e5caa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3571d80d26e06936c2e6d71f31289c43ee1b38bc8d051608570e08203b6ea4b"
+        },
+        "nonvacuity": "For every positive host size the empty graph gives a positive term in the partition sum. Host sizes at least two have an ambient edge, and size three admits three distinct edges.",
+        "preparer": "site-publication-1c77092ff03b05968cf187f7037048547b54dc7e",
+        "reviewer": "site-review-HVtuhAV-d9C9sX0fcBD2v_CeOVYTHo_E_oDpS9HowBU",
+        "source_sha256": "d8ef518d4c634d5958b71777e61f7a9c0ea42dba43744721c7228e6b73fbbcad",
+        "target_digest": "4ef01d289f00f3c04836c755df8959c612af1f198a4374bc3ae96e6b73aa71db"
+      },
       "source": {
         "authors": [
           "Alessandra Bianchi",
@@ -36,7 +60,7 @@
         "revision": "1c77092ff03b05968cf187f7037048547b54dc7e",
         "sha256": "d8ef518d4c634d5958b71777e61f7a9c0ea42dba43744721c7228e6b73fbbcad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ef01d289f00f3c04836c755df8959c612af1f198a4374bc3ae96e6b73aa71db"
     }
   }
