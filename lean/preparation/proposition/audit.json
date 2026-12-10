@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value k = 0 leaves one edge motif. The extra Lean value n = 0 has an empty edge set and hence satisfies both sides vacuously.",
+      "clause": "motif-family",
+      "conclusion": "At every admissible instance of these data, the target requires the entire marginal and GHS equivalence with respect to that instance.",
+      "definitions": "Fin n labels the host vertices, and the dependent pair at each index gives a motif size m and a simple graph on Fin m. Fin (k + 1) supplies a distinguished first slot.",
+      "dependencies": "The family representation uses natural numbers, finite index types, dependent pairs and Mathlib simple graphs. Actual model weights are subsequently defined from these data.",
+      "hypotheses": "The first motif must be equal to the complete simple graph on two vertices. The other slots range over arbitrary finite simple graphs, with repeated motifs allowed.",
+      "nonvacuity": "A family with just the distinguished edge motif exists, and families on a host of three vertices give genuine edge and triple tests.",
+      "quantifiers": "Graph size and the number of additional motifs are both universal natural-number variables. The motif family and its real coefficient vector range over all choices at each pair of sizes.",
+      "scope_and_credit": "Section 2.1 gives arbitrary finite motif families and Section 4 fixes the first motif to an edge. The manuscript relabels the vertices and switches from one-based to zero-based motif indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 there are no nonzero indices, so the sign guard holds for all real choices of the sole coefficient.",
+      "clause": "coefficient-signs",
+      "conclusion": "The sign guard precedes the complete equivalence and applies to both directions for a single Gibbs law.",
+      "definitions": "Nonzero indices of Fin (k + 1) are exactly the indices from 1 through k in the manuscript and both decoded language versions.",
+      "dependencies": "The guard uses finite index equality and the real order. Lemma 4.1 documents the parameter domain in the original general setting.",
+      "hypotheses": "The hypothesis admits every real edge coefficient at index zero and requires every remaining coefficient to be at least zero, with equality allowed.",
+      "nonvacuity": "The zero vector satisfies the guard on every motif family, and a nonzero positive coefficient at an additional slot is also admissible.",
+      "quantifiers": "The coefficient vector has a real entry at each motif index. The sign obligation quantifies over every index whose value differs from zero.",
+      "scope_and_credit": "The original Section 4 domain uses unrestricted beta at index one and nonnegative coefficients from index two through its final index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive host size the density denominator is positive, including value one for a zero-vertex motif. At n = 0 Lean uses total real division and the target has no edge tests.",
+      "clause": "homomorphism-density",
+      "conclusion": "The resulting scalar is the homomorphism density used for every motif contribution to the Hamiltonian.",
+      "definitions": "Nat.card counts the subtype of vertex maps whose images preserve adjacency for every adjacent pair. The real count is divided by n raised to the motif vertex count.",
+      "dependencies": "The definition uses simple-graph adjacency, natural cardinality, real coercion and division. Its formula corresponds to the paper’s Eq. (2.1).",
+      "hypotheses": "Both inputs are simple graphs on their indicated labeled finite vertex types. The displayed ratio is stated for positive host size.",
+      "nonvacuity": "A single edge on a complete two-vertex host has two adjacency-preserving maps out of four vertex maps, so the density need not be zero or one.",
+      "quantifiers": "For each motif slot and host graph, the density ranges over all maps from its finite motif vertex set to the finite host vertex set.",
+      "scope_and_credit": "The paper’s random-map interpretation agrees with counting adjacency-preserving maps, with every map counted once irrespective of injectivity or preservation of nonedges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinguished motif contributes when k = 0, and any zero coefficient contributes zero to the dot product.",
+      "clause": "hamiltonian",
+      "conclusion": "The Hamiltonian supplies the real exponent of each graph’s unnormalized Gibbs weight.",
+      "definitions": "The dot product is the finite sum of coefficients times motif homomorphism densities. Lean multiplies this sum by the real square of n.",
+      "dependencies": "This definition uses homDensity and the finite dot product. Eq. (2.3) fixes the n squared normalization.",
+      "hypotheses": "The calculation uses the previously specified finite family and real coefficients, with index zero reserved for the edge motif in the target.",
+      "nonvacuity": "A nonzero edge coefficient yields different energies on the empty and single-edge labeled graphs at n = 2.",
+      "quantifiers": "Each labeled host graph receives a Hamiltonian. The dot product ranges over all finite motif slots for the fixed family and coefficient vector.",
+      "scope_and_credit": "The choice of zero-based indices changes the limits of the sum in Eq. (2.3) while retaining every motif term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph space still contains a graph when the vertex set is empty, and the target has an empty edge set at n = 0 and n = 1.",
+      "clause": "gibbs-law-and-expectation",
+      "conclusion": "Both edge-marginal tests and all five terms of the cumulant use this same normalized law, with size, motifs and coefficients held fixed.",
+      "definitions": "The ratio of the real exponential to the partition sum is the graph probability. Expectation is the dot product of these weights with the graph observable.",
+      "dependencies": "The model uses the Hamiltonian, Real.exp and finite sums over simple graphs, in agreement with Eqs. (2.2) and (2.4).",
+      "hypotheses": "Each Hamiltonian value is real and finite. The simple-graph space is finite and contains the empty graph, so the partition sum is positive.",
+      "nonvacuity": "All finite graph weights are strictly positive. For n at least two, there are graphs that contain and graphs that omit any specified edge.",
+      "quantifiers": "The numerator belongs to an individual labeled graph, and the denominator sums over every labeled simple graph on the same host vertex set.",
+      "scope_and_credit": "Section 4 explicitly adopts the general Gibbs law and its expectation. The two-star specialization supplies earlier notation for the same normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 and n = 1 the ambient graph supplies no edge. From n = 2 onward indicators can be evaluated for existing ambient edges.",
+      "clause": "edges-and-indicators",
+      "conclusion": "The expectation of this zero-or-one variable is the probability of that edge occurring under the normalized law.",
+      "definitions": "The complete graph edge set consists of unordered nonloop pairs. The edge-set indicator maps membership in the actual graph to one and absence to zero.",
+      "dependencies": "The implementation uses Mathlib’s SimpleGraph.edgeSet and set indicator. Section 2.1 defines the edge coordinates via the graph-to-configuration correspondence.",
+      "hypotheses": "The edge type fixes the ambient graph size, so membership in the sampled graph uses exactly the same labeled pair.",
+      "nonvacuity": "For two labeled vertices, the edge indicator takes zero on the empty graph and one on the graph with the unique edge.",
+      "quantifiers": "An edge variable ranges over the edge set of the complete host graph. The indicator is evaluated on each labeled graph of that same size.",
+      "scope_and_credit": "The source uses a label i for an unordered ambient edge and denotes its indicator by x_i. The manuscript and Lean use an edge object directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident indices are well-typed, including all three arguments equal. Empty ambient edge types at sizes zero and one supply no triples.",
+      "clause": "third-ursell-function",
+      "conclusion": "The value is the real third joint cumulant whose nonpositivity defines the GHS inequality for the specified triple.",
+      "definitions": "The five terms are the triple expectation, three subtracted products of one-edge and complementary two-edge expectations, and twice the product of the three one-edge expectations.",
+      "dependencies": "The definition combines edgeIndicator and expectation. Eq. (3.6) gives the expansion and Definition 3.4 with Eq. (3.8) supplies its GHS use.",
+      "hypotheses": "Every factor uses the same Gibbs expectation and the same three indicator arguments. No sign assumption on individual cumulants enters the definition.",
+      "nonvacuity": "The cumulant can be evaluated on the repeated triple of the only edge at size two and on triples of distinct edges at size three.",
+      "quantifiers": "For each fixed Gibbs law the function takes three arbitrary ambient edges, with separate arguments and no pairwise distinctness condition.",
+      "scope_and_credit": "Section 4 applies Eq. (3.6) to the general Gibbs law and explicitly discusses repeated edges, so the triple domain retains those cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence allows equality at both thresholds and includes repeated edges. Both sides are vacuous at host sizes zero and one.",
+      "clause": "universal-equivalence",
+      "conclusion": "The left-to-right implication asserts sufficiency of the marginals and the right-to-left implication asserts necessity. Both are part of the target proposition.",
+      "definitions": "The left side checks each edge expectation against one half. The right side checks every third Ursell value against zero under the same Gibbs law.",
+      "dependencies": "The target uses the general model of Eqs. (2.1)–(2.4), the third Ursell form of Eqs. (3.6) and (3.8), and the parameter scope of Section 4.",
+      "hypotheses": "The first motif is an edge and every coefficient at a nonzero index is nonnegative. The edge coefficient remains a free real and there is no additional condition on edge triples.",
+      "nonvacuity": "For positive size with at least two vertices, the edge and triple tests have arguments. The fixed upstream size-three construction satisfies the left side and violates the right side.",
+      "quantifiers": "For every host size, motif family and coefficient vector, the assumptions precede one equivalence. It has a universal single-edge condition on the left and a universal triple condition on the right.",
+      "scope_and_credit": "The final paragraph of Section 4 credits the conjectured equivalence to Bianchi, Collet and Magnanini. The fixed TrureTuring result refutes its sufficiency direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Total real division makes model terms meaningful at n = 0 even when a density denominator vanishes. At n = 1 the density denominator is positive.",
+      "clause": "empty-edge-boundary",
+      "conclusion": "Both predicates hold by empty quantification, so the n = 0 case added in Lean contributes a true instance of the equivalence.",
+      "definitions": "At sizes zero and one that type is empty because a simple graph edge requires two distinct vertices.",
+      "dependencies": "This boundary agreement follows from the complete simple graph edge type and the universal predicates at the end of wishpool_target_prop.",
+      "hypotheses": "The model still takes the same motif and coefficient assumptions at sizes zero and one. No evaluation at an edge or triple is demanded there.",
+      "nonvacuity": "At size two the host has an edge and a repeated-edge triple. The global claim tests all larger sizes as well.",
+      "quantifiers": "Lean ranges over every natural host size. Within a fixed size the two universal edge predicates quantify over that size’s complete graph edge set.",
+      "scope_and_credit": "The displayed mathematical model uses positive host sizes. The frozen manuscript explicitly records the vacuous size-zero extension in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3571d80d26e06936c2e6d71f31289c43ee1b38bc8d051608570e08203b6ea4b",
+  "repository": "lean4human/L4H-20261209-195956-FB8B-BianchiColletMagnaniniGhsMarginalCriterion",
+  "reviewer_operation": "site-review-HVtuhAV-d9C9sX0fcBD2v_CeOVYTHo_E_oDpS9HowBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the universal range, the distinguished edge and coefficient signs, the homomorphism-density model and its Gibbs expectation, the unordered edge indicators, the complete third cumulant, both directions of the marginal criterion and the vacuous size-zero extension in Lean. The manuscript retains weak inequalities and includes repeated edges, as required by Definition 3.4 and the final paragraph of Section 4. Remark 3.11 addresses separate parameter conditions within the generalized two-star model.",
+  "source_digest": "d8ef518d4c634d5958b71777e61f7a9c0ea42dba43744721c7228e6b73fbbcad",
+  "target_id": "proposition"
+}
